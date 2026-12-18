@@ -1,0 +1,9 @@
+- name: Замена заголовка
+  hosts: web
+  become: true
+  tasks:
+    - name: Обновить заголовок страницы
+      lineinfile:
+        path: /var/www/html/index.html
+        regexp: '^<h1>'
+        line: '<h1>Страница обновлена</h1>'

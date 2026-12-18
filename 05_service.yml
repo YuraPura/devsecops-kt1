@@ -1,0 +1,8 @@
+- name: Управление nginx
+  hosts: web
+  become: true
+  tasks:
+    - name: Изменить состояние nginx
+      service:
+        name: nginx
+        state: "{{ action | default('started') }}"

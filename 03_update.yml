@@ -1,0 +1,11 @@
+- name: Обновление Ubuntu
+  hosts: web
+  become: true
+  tasks:
+    - name: Обновить пакеты
+      apt:
+        update_cache: true
+        upgrade: dist
+    - name: Перезагрузить сервер и дождаться подключения
+      reboot:
+        reboot_timeout: 600

@@ -1,0 +1,31 @@
+- name: Мониторинг сервера
+  hosts: web
+  become: true
+  tasks:
+    - name: Установить Prometheus и Node Exporter
+      apt:
+        name: [prometheus, prometheus-node-exporter]
+        update_cache: true
+    - name: Включить сбор метрик сервера
+      copy:
+        dest: /etc/prometheus/prometheus.yml
+        mode: '0644'
+        backup: true
+        content: |
+          global:
+            scrape_interval: 15s
+          scrape_configs:
+            - job_name: node
+              static_configs:
+                - targets: ['localhost:9100']
+      register: config
+    - name: Включить Node Exporter
+      service:
+        name: prometheus-node-exporter
+        state: started
+        enabled: true
+    - name: Применить настройки Prometheus
+      service:
+        name: prometheus
+        state: "{{ 'restarted' if config.changed else 'started' }}"
+        enabled: true

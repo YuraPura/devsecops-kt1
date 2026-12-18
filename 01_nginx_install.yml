@@ -1,0 +1,18 @@
+- name: Установка nginx
+  hosts: web
+  become: true
+  tasks:
+    - name: Установить nginx
+      apt:
+        name: nginx
+        update_cache: true
+    - name: Создать стартовую страницу
+      copy:
+        dest: /var/www/html/index.html
+        content: "<h1>Nginx работает</h1>\n"
+        mode: '0644'
+    - name: Включить nginx
+      service:
+        name: nginx
+        state: started
+        enabled: true

@@ -1,0 +1,17 @@
+- name: База данных
+  hosts: web
+  become: true
+  tasks:
+    - name: Установить PostgreSQL и драйвер Python
+      apt:
+        name: [postgresql, python3-psycopg2, acl]
+        update_cache: true
+    - name: Запустить PostgreSQL
+      service:
+        name: postgresql
+        state: started
+        enabled: true
+    - name: Создать базу lab
+      become_user: postgres
+      community.postgresql.postgresql_db:
+        name: lab

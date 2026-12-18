@@ -1,0 +1,13 @@
+- name: Параметры ядра
+  hosts: web
+  become: true
+  tasks:
+    - name: Настроить очередь подключений и использование swap
+      ansible.posix.sysctl:
+        name: "{{ item.name }}"
+        value: "{{ item.value }}"
+        sysctl_file: /etc/sysctl.d/90-lab.conf
+        sysctl_set: true
+      loop:
+        - { name: net.core.somaxconn, value: '4096' }
+        - { name: vm.swappiness, value: '20' }

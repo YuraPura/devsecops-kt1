@@ -1,0 +1,21 @@
+name: Ansible
+on: push
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install 'ansible>=11,<12' passlib
+          for file in *.yml; do ansible-playbook "$file" --syntax-check; done
+      - run: |
+          echo '[web]' > test.ini
+          echo 'localhost ansible_connection=local' >> test.ini
+          ansible-playbook -i test.ini 01_nginx_install.yml
+          curl -fsS localhost | grep 'Nginx работает'
+          ansible-playbook -i test.ini 08_deploy.yml
+          curl -fsS localhost | grep 'Привет из Git'
+          ansible-playbook -i test.ini 09_line.yml
+          curl -fsS localhost | grep 'Страница обновлена'

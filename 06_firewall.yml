@@ -1,0 +1,20 @@
+- name: Настройка UFW
+  hosts: web
+  become: true
+  tasks:
+    - name: Установить UFW
+      apt:
+        name: ufw
+    - name: Разрешить SSH и HTTP перед включением фильтра
+      community.general.ufw:
+        rule: allow
+        port: "{{ item }}"
+        proto: tcp
+      loop:
+        - "{{ ansible_port | default(22) | string }}"
+        - "80"
+    - name: Запретить остальные входящие подключения
+      community.general.ufw:
+        direction: incoming
+        policy: deny
+        state: enabled

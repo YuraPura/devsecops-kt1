@@ -1,0 +1,22 @@
+- name: Создание пользователя
+  hosts: web
+  become: true
+  vars_prompt:
+    - name: admin_password
+      prompt: Пароль для sudo
+      private: true
+      confirm: true
+      encrypt: sha512_crypt
+  tasks:
+    - name: Добавить newadmin в группу sudo
+      user:
+        name: newadmin
+        password: "{{ admin_password }}"
+        groups: sudo
+        append: true
+        shell: /bin/bash
+        create_home: true
+    - name: Добавить открытый ключ для входа
+      ansible.posix.authorized_key:
+        user: newadmin
+        key: "{{ lookup('file', '~/.ssh/id_ed25519.pub') }}"
