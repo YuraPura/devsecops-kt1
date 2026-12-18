@@ -7,7 +7,7 @@
         name: git
     - name: Скачать проект
       git:
-        repo: https://github.com/YuraPura/devsecops-kt1-2026.git
+        repo: https://github.com/YuraPura/devsecops-kt1.git
         dest: /opt/lab
         version: main
     - name: Скопировать страницу в каталог nginx
